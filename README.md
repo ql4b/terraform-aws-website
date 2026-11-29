@@ -454,6 +454,7 @@ Standard logging (v2) outputs (null when logging is disabled):
 | <a name="input_standard_logging_v2_enabled"></a> [standard\_logging\_v2\_enabled](#input\_standard\_logging\_v2\_enabled) | Enable CloudFront standard logging (v2) via CloudWatch Logs vended log delivery. Independent of the CloudPosse module's legacy access logging. | `bool` | `false` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | Additional tags (e.g. `{'BusinessUnit': 'XYZ'}`).<br/>Neither the tag keys nor the tag values will be modified by this module. | `map(string)` | `{}` | no |
 | <a name="input_tenant"></a> [tenant](#input\_tenant) | ID element \_(Rarely used, not included by default)\_. A customer identifier, indicating who this instance of a resource is for | `string` | `null` | no |
+| <a name="input_web_acl_id"></a> [web\_acl\_id](#input\_web\_acl\_id) | ARN of an AWS WAF (WAFv2) web ACL to associate with the distribution. Must be a CLOUDFRONT-scope web ACL (created in us-east-1, ARN contains `:global/webacl/`). Passed through to cloudposse/cloudfront-s3-cdn. null leaves the distribution without a web ACL. | `string` | `null` | no |
 
 ## Outputs
 
