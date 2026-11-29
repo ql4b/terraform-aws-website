@@ -179,3 +179,14 @@ variable "custom_error_response" {
   description = "Custom error responses for the distribution, e.g. serve your own 404 page for missing S3 objects instead of S3's XML error body. Passed through to cloudposse/cloudfront-s3-cdn."
   default     = []
 }
+
+variable "web_acl_id" {
+  type        = string
+  description = "ARN of an AWS WAF (WAFv2) web ACL to associate with the distribution. Must be a CLOUDFRONT-scope web ACL (created in us-east-1, ARN contains `:global/webacl/`). Passed through to cloudposse/cloudfront-s3-cdn. null leaves the distribution without a web ACL."
+  default     = null
+
+  validation {
+    condition     = var.web_acl_id == null || can(regex("^arn:aws[a-z-]*:wafv2:us-east-1:[0-9]{12}:global/webacl/", var.web_acl_id))
+    error_message = "web_acl_id must be the ARN of a CLOUDFRONT-scope WAFv2 web ACL (arn:aws:wafv2:us-east-1:<account>:global/webacl/<name>/<id>)."
+  }
+}
