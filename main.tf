@@ -95,6 +95,9 @@ module "cdn" {
   ordered_cache         = var.ordered_cache
   custom_error_response = var.custom_error_response
 
+  # Optional WAFv2 web ACL (CLOUDFRONT scope). null = no web ACL.
+  web_acl_id = var.web_acl_id
+
   depends_on = [module.acm_certificate]
 }
 

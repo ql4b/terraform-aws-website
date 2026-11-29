@@ -365,3 +365,29 @@ run "default_origin_request_policy_requires_cache_policy" {
 
   expect_failures = [var.default_origin_request_policy_id]
 }
+
+# --- WAF web ACL ---
+
+run "web_acl_id_accepts_cloudfront_scope_arn" {
+  command = plan
+
+  variables {
+    namespace  = "test"
+    name       = "site"
+    fqdn       = "example.com"
+    web_acl_id = "arn:aws:wafv2:us-east-1:111122223333:global/webacl/example/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+  }
+}
+
+run "web_acl_id_rejects_regional_arn" {
+  command = plan
+
+  variables {
+    namespace  = "test"
+    name       = "site"
+    fqdn       = "example.com"
+    web_acl_id = "arn:aws:wafv2:eu-west-1:111122223333:regional/webacl/example/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
+  }
+
+  expect_failures = [var.web_acl_id]
+}
