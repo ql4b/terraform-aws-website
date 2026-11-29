@@ -1,3 +1,8 @@
+## 2.3.0 (2026-11-29)
+
+* docs: auto-update terraform-docs ([9988396](https://github.com/ql4b/terraform-aws-website/commit/9988396))
+* feat: optional web_acl_id to attach a WAFv2 web ACL to the distribution (#9) ([6b2c923](https://github.com/ql4b/terraform-aws-website/commit/6b2c923)), closes [#9](https://github.com/ql4b/terraform-aws-website/issues/9)
+
 ## 2.2.0 (2026-11-18)
 
 * docs: auto-update terraform-docs ([cb9c214](https://github.com/ql4b/terraform-aws-website/commit/cb9c214))
