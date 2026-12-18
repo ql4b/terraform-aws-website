@@ -1,3 +1,7 @@
+## <small>2.3.1 (2026-12-18)</small>
+
+* docs(readme): add the view pixel (#10) ([d20609b](https://github.com/ql4b/terraform-aws-website/commit/d20609b)), closes [#10](https://github.com/ql4b/terraform-aws-website/issues/10)
+
 ## 2.3.0 (2026-11-29)
 
 * docs: auto-update terraform-docs ([9988396](https://github.com/ql4b/terraform-aws-website/commit/9988396))
