@@ -489,3 +489,5 @@ Standard logging (v2) outputs (null when logging is disabled):
 aws s3 sync ./dist s3://$(terraform output -raw s3_bucket)
 aws cloudfront create-invalidation --distribution-id $(terraform output -raw cf_id) --paths '/*'
 ```
+
+<img src="https://ql4b.net/p.gif?s=readme&i=terraform-aws-website" width="1" height="1" alt="">
