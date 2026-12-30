@@ -13,99 +13,25 @@ on:
       - synchronize
       - reopened
 
+# Thin caller of the org's shared Terraform module pipeline. Validate, docs and
+# release live in ql4b/.github; this file only sets the triggers and what
+# differs for this module.
+
+# Least privilege at the workflow level; the reusable workflow's jobs re-declare
+# read-only for validate and scope write to docs/release.
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
+  contents: read
 
 jobs:
-  validate:
-    name: Validate
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
-        with:
-          # Tests use file-scoped override_module blocks, which need a modern
-          # terraform. The module itself only requires >= 1.4 (see versions).
-          terraform_version: "~> 1.9"
-
-      - name: Terraform Format Check
-        run: terraform fmt -check -recursive
-
-      - name: Terraform Init
-        run: terraform init -backend=false
-
-      - name: Terraform Validate
-        run: terraform validate
-
-      - name: Setup TFLint
-        uses: terraform-linters/setup-tflint@v4
-        with:
-          tflint_version: latest
-
-      - name: Run TFLint
-        run: |
-          tflint --init
-          tflint
-
-      - name: Run Unit Tests
-        run: terraform test -filter=tests/unit.tftest.hcl
-
-      - name: Run Checkov
-        uses: bridgecrewio/checkov-action@v12
-        with:
-          directory: .
-          framework: terraform
-          quiet: true
-          skip_check: CKV_TF_1
-
-  docs:
-    name: Update Docs
-    needs: validate
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref || github.ref_name }}
-
-      - name: Generate terraform-docs
-        uses: terraform-docs/gh-actions@v1
-        with:
-          working-dir: .
-          output-file: README.md
-          output-method: inject
-          git-push: true
-          git-commit-message: "docs: auto-update terraform-docs"
-
-  release:
-    name: Semantic Release
-    needs: [validate, docs]
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Pull latest (after docs job may have pushed)
-        run: git pull --ff-only origin main
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Install semantic-release plugins
-        run: npm install --no-save semantic-release @semantic-release/commit-analyzer @semantic-release/release-notes-generator @semantic-release/changelog @semantic-release/github @semantic-release/git conventional-changelog-conventionalcommits@7
-
-      - name: Run semantic-release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx semantic-release
+  ci:
+    uses: ql4b/.github/.github/workflows/terraform-module-ci.yml@8cc753c949f6e6311d0df78fac031bcf604dc310 # main
+    permissions:
+      contents: write # docs commit on PR branches; release tag
+      issues: write # semantic-release comments
+      pull-requests: write # semantic-release comments
+    with:
+      # Tests use file-scoped override_module blocks, which need a modern
+      # terraform. The module itself only requires >= 1.4 (see versions).
+      terraform_version: "~> 1.9"
+      checkov_skip: "CKV_TF_1"
+    secrets: inherit
